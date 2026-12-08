@@ -1,6 +1,6 @@
 # Youvngprcuts 
 
-This is the official site for Yeremie Mijon, a barber based in Dublin, OH at Salon Lofts Sawmill. 
+This is the official site for Yeremie Mijon, a barber based in Columbus, OH at Ethos Collective. 
 
 # Tech Stack
   * Framework: Astro
