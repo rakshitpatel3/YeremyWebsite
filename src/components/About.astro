@@ -7,7 +7,7 @@ const points = [
   ['Consult first', 'We talk before I touch your hair.'],
   ['Cut for your face', 'The fade is blended to you, not a template.'],
   ['No rushing', 'I check it until it’s actually right.'],
-  ['Private suite', 'No waiting room, no distractions. Just the cut.'],
+  ['Simple booking', 'Book online, pull up, get taken care of.'],
 ];
 ---
 
@@ -15,7 +15,6 @@ const points = [
   <div class="wrap about-grid">
     <div class="about-photo sr">
       <Image src={portrait} alt="Clean taper and beard by Yeremie Mijon" widths={[400, 680]} sizes="(max-width: 960px) 100vw, 460px" format="webp" quality={78} loading="lazy"/>
-      <div class="about-tag glass">From the garage <span>→</span> to the loft</div>
     </div>
 
     <div>
@@ -23,7 +22,7 @@ const points = [
       <h2 class="sec-head sr sr-d1">The standard<br/>stays <span class="red">high.</span></h2>
       <blockquote class="about-pull sr sr-d2">“I don't let you walk out looking anything less than what you came in for.”</blockquote>
       <p class="about-body sr sr-d2">
-        Started cutting in my garage. Now I got my own loft at Salon Lofts Sawmill, Suite 13 in Dublin.
+        Started cutting in my garage. Now you can find me at Ethos Collective in Columbus.
         Long way from where I started, but the way I work hasn't changed at all.
       </p>
       <p class="about-sig sr sr-d2">— <span class="sig">Yeremie Mijon</span></p>
@@ -48,8 +47,6 @@ const points = [
   .about-photo { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 4/5; border: 1px solid var(--border-hi); }
   .about-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
   @media(max-width: 959px) { .about-photo { aspect-ratio: 1/1; max-height: 520px; } }
-  .about-tag { position: absolute; left: 1rem; bottom: 1rem; padding: .6rem 1rem; border-radius: 999px; font-size: .82rem; }
-  .about-tag span { color: var(--red-hi); }
 
   .about-pull { font-size: 1.2rem; font-style: italic; font-weight: 300; line-height: 1.55; color: var(--text); margin: 1.75rem 0 1.25rem; padding-left: 1.1rem; border-left: 2px solid var(--red); }
   .about-body { font-size: .98rem; color: var(--dim); line-height: 1.8; margin-bottom: 1rem; }

@@ -2,7 +2,7 @@
 // Usage:  GOOGLE_PLACES_API_KEY=your_key node scripts/find-place-id.mjs ["search text"]
 const key = process.env.GOOGLE_PLACES_API_KEY;
 if (!key) { console.error('Set GOOGLE_PLACES_API_KEY first.'); process.exit(1); }
-const query = process.argv[2] ?? 'youvngprcuts Salon Lofts Sawmill 7501 Sawmill Rd Dublin OH';
+const query = process.argv[2] ?? 'youvngprcuts Ethos Collective 1086 N 4th St Columbus OH';
 
 const res = await fetch('https://places.googleapis.com/v1/places:searchText', {
   method: 'POST',

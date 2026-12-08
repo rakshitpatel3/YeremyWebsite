@@ -2,7 +2,7 @@
 import { DAY_NAMES, range } from '../data/hours';
 // Monday first
 const hours = [1, 2, 3, 4, 5, 6, 0].map((d) => ({ d, name: DAY_NAMES[d], time: range(d) }));
-const ADDR = '7501 Sawmill Rd, Dublin, OH 43016';
+const ADDR = '1086 N 4th St, Columbus, OH 43201';
 ---
 
 <section class="section location" id="location">
@@ -17,17 +17,17 @@ const ADDR = '7501 Sawmill Rd, Dublin, OH 43016';
     <div class="loc-grid">
       <div class="loc-map sr">
         <iframe
-          title="Map to Salon Lofts Sawmill, Dublin OH"
-          src={`https://www.google.com/maps?q=${encodeURIComponent('Salon Lofts Sawmill, ' + ADDR)}&output=embed`}
+          title="Map to Ethos Collective, Columbus OH"
+          src={`https://www.google.com/maps?q=${encodeURIComponent('Ethos Collective, ' + ADDR)}&output=embed`}
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
         <div class="loc-addr glass">
-          <div class="loc-lbl">Salon Lofts Sawmill · Suite 13</div>
-          <div class="loc-street">7501 Sawmill Rd, Dublin, OH 43016</div>
+          <div class="loc-lbl">Ethos Collective</div>
+          <div class="loc-street">1086 N 4th St, Columbus, OH 43201</div>
           <div class="dir-btns">
-            <a class="btn btn-red btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=7501+Sawmill+Rd,+Dublin,+OH+43016" target="_blank" rel="noopener">Google Maps <span class="arr">→</span></a>
-            <a class="btn btn-line btn-sm" href="https://maps.apple.com/?daddr=7501%20Sawmill%20Rd%2C%20Dublin%2C%20OH%2043016&dirflg=d" target="_blank" rel="noopener">Apple Maps</a>
+            <a class="btn btn-red btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=1086+N+4th+St,+Columbus,+OH+43201" target="_blank" rel="noopener">Google Maps <span class="arr">→</span></a>
+            <a class="btn btn-line btn-sm" href="https://maps.apple.com/?daddr=1086%20N%204th%20St%2C%20Columbus%2C%20OH%2043201&dirflg=d" target="_blank" rel="noopener">Apple Maps</a>
           </div>
         </div>
       </div>
@@ -39,7 +39,7 @@ const ADDR = '7501 Sawmill Rd, Dublin, OH 43016';
             <li data-day={h.d}><span>{h.name}</span><span>{h.time}</span></li>
           ))}
         </ul>
-        <p class="loc-foot">Free parking right out front. Walk-ins welcome, just text first to check availability.</p>
+        <p class="loc-foot">Walk-ins welcome, just text first to check availability.</p>
       </div>
     </div>
   </div>

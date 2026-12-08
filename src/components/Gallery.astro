@@ -8,7 +8,6 @@ import img3  from '../assets/gallery/img3.jpg';
 import img7  from '../assets/gallery/img7.jpg';
 import img5  from '../assets/gallery/img5.jpg';
 import img6  from '../assets/gallery/img6.jpg';
-import hero1 from '../assets/gallery/hero1.jpeg';
 
 const images = [
   { src: nba,   alt: 'Fresh cut by Yeremie Mijon',               cls: 'gi-1', w: 900 },
@@ -17,7 +16,6 @@ const images = [
   { src: img7,  alt: 'Haircut by Yeremie Mijon',                 cls: 'gi-4', w: 500 },
   { src: img5,  alt: 'Fade haircut by Yeremie Mijon',            cls: 'gi-5', w: 500 },
   { src: img6,  alt: 'Haircut by Yeremie Mijon',                 cls: 'gi-6', w: 500 },
-  { src: hero1, alt: 'Youvngprcuts work at Salon Lofts Sawmill', cls: 'gi-7', w: 1400 },
 ];
 ---
 
@@ -36,7 +34,7 @@ const images = [
     <div class="gal-grid">
       {images.map((img, i) => (
         <div class={`gal-i ${img.cls} sr sr-d${(i % 3) + 1}`}>
-          <Image src={img.src} alt={img.alt} width={img.w} widths={[Math.round(img.w/2), img.w]} sizes={`(max-width: 700px) ${img.cls === 'gi-1' || img.cls === 'gi-7' ? '100vw' : '50vw'}, ${img.w}px`} format="webp" quality={78} loading="lazy" decoding="async"/>
+          <Image src={img.src} alt={img.alt} width={img.w} widths={[Math.round(img.w/2), img.w]} sizes={`(max-width: 700px) ${img.cls === 'gi-1' || img.cls === 'gi-6' ? '100vw' : '50vw'}, ${img.w}px`} format="webp" quality={78} loading="lazy" decoding="async"/>
         </div>
       ))}
     </div>
@@ -55,10 +53,10 @@ const images = [
   .gi-4 { grid-column: span 2; aspect-ratio: 3/4; }
   .gi-5 { grid-column: span 2; aspect-ratio: 3/4; }
   .gi-6 { grid-column: span 2; aspect-ratio: 3/4; }
-  .gi-7 { grid-column: span 6; aspect-ratio: 21/7; }
   @media(max-width: 700px) {
     .gal-grid { grid-template-columns: 1fr 1fr; gap: .5rem; }
-    .gi-1, .gi-7 { grid-column: span 2; grid-row: span 1; aspect-ratio: 16/10; }
-    .gi-2, .gi-3, .gi-4, .gi-5, .gi-6 { grid-column: span 1; aspect-ratio: 3/4; }
+    .gi-1 { grid-column: span 2; grid-row: span 1; aspect-ratio: 16/10; }
+    .gi-2, .gi-3, .gi-4, .gi-5 { grid-column: span 1; aspect-ratio: 3/4; }
+    .gi-6 { grid-column: span 2; aspect-ratio: 16/10; } /* odd one out spans full width on phones */
   }
 </style>
