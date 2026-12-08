@@ -7,6 +7,20 @@
 //   https://search.google.com/test/rich-results
 //   https://validator.schema.org/
 
+import { GOOGLE } from "../data/reviews";
+import { services, duration } from "../data/services";
+import { SHOP_HOURS, DAY_NAMES } from "../data/hours";
+
+const hh = (h: number) => `${String(h).padStart(2, "0")}:00`;
+// Group days that share the same hours into one OpeningHoursSpecification
+const hourGroups = new Map<string, string[]>();
+for (let d = 0; d < 7; d++) {
+  const h = SHOP_HOURS[d];
+  if (!h) continue;
+  const key = h.join("-");
+  hourGroups.set(key, [...(hourGroups.get(key) ?? []), DAY_NAMES[d]]);
+}
+
 const SITE = "https://www.youvngprcuts.com";
 
 const schema = {
@@ -16,7 +30,7 @@ const schema = {
   "name": "youvngprcuts",
   "alternateName": "Yeremie Mijon Cuts",
   "description":
-    "Sharp fades, clean lineups, beards, eyebrows, and kids cuts by Yeremie Mijon. Private loft inside Salon Lofts Sawmill, Dublin OH. Book online.",
+    "Sharp fades, clean lineups, beard trims and hair designs by Yeremie Mijon. Private loft inside Salon Lofts Sawmill, Dublin OH. Book online.",
   "url": SITE,
   "image": [
     `${SITE}/Gallery/nba.jpg`,
@@ -59,26 +73,10 @@ const schema = {
     { "@type": "City", "name": "Worthington" },
   ],
 
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Monday",
-      "opens": "10:00",
-      "closes": "19:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "10:00",
-      "closes": "19:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Sunday",
-      "opens": "11:00",
-      "closes": "16:00",
-    },
-  ],
+  "openingHoursSpecification": [...hourGroups].map(([key, days]) => {
+    const [open, close] = key.split("-").map(Number);
+    return { "@type": "OpeningHoursSpecification", "dayOfWeek": days, "opens": hh(open), "closes": hh(close) };
+  }),
 
   "sameAs": [
     "https://www.instagram.com/youvngprcuts",
@@ -89,8 +87,8 @@ const schema = {
 
   "aggregateRating": {
     "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": "20",
+    "ratingValue": GOOGLE.rating.toFixed(1),
+    "reviewCount": String(GOOGLE.count),
     "bestRating": "5",
     "worstRating": "1",
   },
@@ -98,88 +96,13 @@ const schema = {
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Services",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "VIP Package",
-          "description": "Full service, no beard. 1 hr 30 mins.",
-        },
-        "price": "100.00",
-        "priceCurrency": "USD",
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "VIP Package with Beard",
-          "description": "Full service with beard. 1 hr 30 mins.",
-        },
-        "price": "120.00",
-        "priceCurrency": "USD",
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Haircut",
-          "description": "Standard haircut. 45 mins.",
-        },
-        "price": "40.00",
-        "priceCurrency": "USD",
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Beard",
-          "description": "Beard trim and shape. 15 mins.",
-        },
-        "price": "20.00",
-        "priceCurrency": "USD",
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Lineup",
-          "description": "Clean lineup. 30 mins.",
-        },
-        "price": "30.00",
-        "priceCurrency": "USD",
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Eyebrows",
-          "description": "Eyebrow cleanup. 15 mins.",
-        },
-        "price": "10.00",
-        "priceCurrency": "USD",
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Goatee",
-          "description": "Goatee shape. 15 mins.",
-        },
-        "price": "5.00",
-        "priceCurrency": "USD",
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Design",
-          "description": "Custom hair design. 15 mins.",
-        },
-        "price": "15.00",
-        "priceCurrency": "USD",
-      },
-    ],
+    "itemListElement": services.map((sv) => ({
+      "@type": "Offer",
+      "itemOffered": { "@type": "Service", "name": sv.name, "description": `${sv.desc} ${duration(sv.mins)}.` },
+      "price": sv.price.toFixed(2),
+      "priceCurrency": "USD",
+      "url": sv.book,
+    })),
   },
 
   "knowsAbout": [
@@ -187,7 +110,6 @@ const schema = {
     "Skin fades",
     "Lineups",
     "Beard trims",
-    "Eyebrow cleanup",
     "Kids haircuts",
     "Hair design",
   ],

@@ -7,7 +7,7 @@ import Schema from '../components/Schema.astro';
 const {
   title,
   description,
-  ogImage = 'https://youvngprcuts.com/Gallery/hero2.jpeg'
+  ogImage = 'https://www.youvngprcuts.com/Gallery/hero2.jpeg'
 } = Astro.props;
 
 // Build the canonical URL for this page (always uses www)
@@ -20,6 +20,7 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://www.youvngprcuts.com')
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>{title}</title>
   <meta name="description" content={description}/>
+  <meta name="theme-color" content="#070707"/>
 
   <!-- Canonical URL -->
   <link rel="canonical" href={canonicalURL}/>
@@ -35,7 +36,7 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://www.youvngprcuts.com')
   <meta name="twitter:card" content="summary_large_image"/>
 
   <!-- Favicons -->
-  <link rel="icon" href="/favicon.ico"/>
+  <link rel="icon" href="/Favi/favicon.ico" sizes="any"/>
   <link rel="apple-touch-icon" sizes="180x180" href="/Favi/apple-touch-icon.png"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/Favi/favicon-32x32.png"/>
   <link rel="icon" type="image/png" sizes="16x16" href="/Favi/favicon-16x16.png"/>
@@ -44,14 +45,18 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://www.youvngprcuts.com')
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet"/>
 
   <!-- Structured data for Google rich results -->
   <Schema />
 
   <slot name="head"/>
+
+  <!-- If JS is off, show content that would otherwise wait for scroll-reveal -->
+  <noscript><style>.sr,.reveal,.he{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to content</a>
   <slot/>
   <Analytics />
   <SpeedInsights /> </body>

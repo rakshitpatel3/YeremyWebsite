@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav        from '../components/Nav.astro';
 import Hero       from '../components/Hero.astro';
 import About      from '../components/About.astro';
+import Services   from '../components/Services.astro';
 import Gallery    from '../components/Gallery.astro';
 import Reviews    from '../components/Reviews.astro';
 import Location   from '../components/Location.astro';
@@ -15,15 +16,22 @@ import Footer     from '../components/Footer.astro';
   description="Book with Yeremie Mijon of Youvngprcuts at Salon Lofts Sawmill in Dublin Ohio. Clean Haircuts, lineups, beard work."
 >
   <Nav />
-  <main>
+  <main id="main">
     <Hero />
-    <About />
+    <Services />
     <Gallery />
+    <About />
     <Reviews />
     <Location />
     <Contact />
   </main>
   <Footer />
+
+  <!-- Mobile: sticky booking bar after scrolling past the hero -->
+  <div class="mbar glass" id="mbar">
+    <div class="mbar-t"><strong>Ready for a fresh cut?</strong>Book online in a minute</div>
+    <a href="https://youvngprcuts.setmore.com/yeremie" target="_blank" rel="noopener" class="btn btn-red btn-sm">Book <span class="arr">→</span></a>
+  </div>
 </BaseLayout>
 
 <script>
@@ -40,4 +48,13 @@ import Footer     from '../components/Footer.astro';
     { threshold: 0.1 }
   );
   document.querySelectorAll('.sr').forEach((el) => io.observe(el));
+
+  // Show the mobile booking bar once the hero is out of view, hide it near the footer
+  const bar = document.getElementById('mbar');
+  const onScroll = () => {
+    const nearEnd = window.innerHeight + window.scrollY > document.body.scrollHeight - 220;
+    bar?.classList.toggle('show', window.scrollY > 560 && !nearEnd);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 </script>
