@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer     from '../components/Footer.astro';
+import { services, duration } from '../data/services';
+import { HOURS_SUMMARY } from '../data/hours';
 ---
 
 <BaseLayout
@@ -14,7 +16,7 @@ import Footer     from '../components/Footer.astro';
       <div class="logo-main">YOUVNGPRCUTS<em>.</em></div>
       <div class="logo-sub">Yeremie Mijon · Dublin, OH</div>
     </a>
-    <a href="/" class="nav-back">← Back to Home</a>
+    <a href="/" class="nav-back">← Home</a>
   </div>
 </header>
 
@@ -35,7 +37,7 @@ import Footer     from '../components/Footer.astro';
   </div>
 </section>
 
-<main class="article">
+<main class="article" id="main">
   <div class="wrap">
     <div class="article-inner">
 
@@ -85,38 +87,12 @@ import Footer     from '../components/Footer.astro';
         <div class="block-label">Services</div>
         <h2 class="block-h">What I Do.</h2>
         <div class="svc-grid">
-          <div class="svc-item">
-            <div class="svc-name">VIP Package</div>
-            <div class="svc-note">No beard · 1 hr 30 mins · $100</div>
-          </div>
-          <div class="svc-item">
-            <div class="svc-name">VIP Package with Beard</div>
-            <div class="svc-note">1 hr 30 mins · $120</div>
-          </div>
-          <div class="svc-item">
-            <div class="svc-name">Haircut</div>
-            <div class="svc-note">45 mins · $40</div>
-          </div>
-          <div class="svc-item">
-            <div class="svc-name">Beard</div>
-            <div class="svc-note">15 mins · $20</div>
-          </div>
-          <div class="svc-item">
-            <div class="svc-name">Eyebrows</div>
-            <div class="svc-note">15 mins · $10</div>
-          </div>
-          <div class="svc-item">
-            <div class="svc-name">Lineup</div>
-            <div class="svc-note">30 mins · $30</div>
-          </div>
-          <div class="svc-item">
-            <div class="svc-name">Goatee</div>
-            <div class="svc-note">15 mins · $5</div>
-          </div>
-          <div class="svc-item">
-            <div class="svc-name">Design</div>
-            <div class="svc-note">15 mins · $15</div>
-          </div>
+          {services.map((sv) => (
+            <div class="svc-item">
+              <div class="svc-name">{sv.name}</div>
+              <div class="svc-note">{duration(sv.mins)} · ${sv.price}</div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -147,12 +123,12 @@ import Footer     from '../components/Footer.astro';
       <div class="cta-block reveal">
         <h2 class="cta-h">Ready to Book?</h2>
         <p class="cta-sub">
-          Mon, Wed through Sat 10am to 7pm · Sun 11am to 4pm · Closed Tuesdays<br/>
+          {HOURS_SUMMARY}<br/>
           Salon Lofts Sawmill, Suite 13 · Dublin, OH
         </p>
         <div class="cta-btns">
-          <a href="https://youvngprcuts.setmore.com/yeremie" target="_blank" rel="noopener" class="btn btn-red">Book an Appointment</a>
-          <a href="/#contact" class="btn btn-line">Send a Message</a>
+          <a href="https://youvngprcuts.setmore.com/yeremie" target="_blank" rel="noopener" class="btn btn-red">Book an appointment <span class="arr">→</span></a>
+          <a href="/#contact" class="btn btn-line">Send a message</a>
         </div>
       </div>
 
@@ -165,10 +141,8 @@ import Footer     from '../components/Footer.astro';
 </BaseLayout>
 
 <style>
-  .nav-back { font-family: var(--fm); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); transition: color .15s; display: flex; align-items: center; gap: .4rem; }
-  .nav-back:hover { color: var(--text); }
 
-  .page-head { padding: 5rem 0 3.5rem; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; max-width: 780px; margin: 0 auto; padding-left: 1.75rem; padding-right: 1.75rem; }
+  .page-head { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; max-width: 780px; margin: 0 auto; padding-left: 1.75rem; padding-right: 1.75rem; }
   .page-head::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--red); }
   .ph-eyebrow { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
   .ph-line { width: 36px; height: 1px; background: var(--red); flex-shrink: 0; }
@@ -190,7 +164,7 @@ import Footer     from '../components/Footer.astro';
   .about-sig { font-family: var(--fm); font-size: .75rem; letter-spacing: .1em; color: var(--text); margin-top: 1rem; }
   .sig-sub { color: var(--dim); }
 
-  .pull { border-left: 2px solid var(--red); padding: 1.25rem 1.5rem; margin: 2.5rem 0; background: var(--bg2); }
+  .pull { border-left: 2px solid var(--red); padding: 1.4rem 1.6rem; margin: 2.5rem 0; background: var(--bg2); border-radius: 0 var(--r) var(--r) 0; }
   .pull-text { font-size: 1.15rem; font-weight: 300; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .hr { height: 1px; background: var(--border); }
@@ -200,14 +174,13 @@ import Footer     from '../components/Footer.astro';
   .checklist li::before { content: '✦'; color: var(--red); font-size: .55rem; margin-top: .35rem; flex-shrink: 0; }
   .checklist li strong { color: var(--text); font-weight: 500; }
 
-  .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border: 1px solid var(--border); margin-top: 1.25rem; overflow: hidden; }
-  .svc-item { padding: 1rem 1.1rem; background: var(--bg2); }
+  .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1.25rem; }
+  .svc-item { padding: 1rem 1.1rem; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r); }
   .svc-name { font-size: .92rem; color: var(--text); margin-bottom: .2rem; }
-  .svc-note { font-family: var(--fm); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .svc-note { font-size: .8rem; color: var(--dim); }
 
-  .cta-block { background: var(--bg2); border: 1px solid var(--border); padding: 2.5rem; text-align: center; position: relative; overflow: hidden; }
-  .cta-block::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--red); }
-  .cta-h { font-family: var(--fd); font-size: clamp(2rem,4vw,3rem); letter-spacing: .04em; text-transform: uppercase; margin-bottom: .75rem; }
+  .cta-block { background: linear-gradient(160deg, rgba(216,20,10,.14), var(--bg2) 60%); border: 1px solid rgba(216,20,10,.28); border-radius: var(--r-lg); padding: 2.75rem 2rem; text-align: center; position: relative; overflow: hidden; }
+    .cta-h { font-family: var(--fd); font-size: clamp(2rem,4vw,3rem); letter-spacing: .04em; text-transform: uppercase; margin-bottom: .75rem; }
   .cta-sub { font-size: .9rem; color: var(--dim); line-height: 1.7; margin-bottom: 1.5rem; }
   .cta-btns { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
 

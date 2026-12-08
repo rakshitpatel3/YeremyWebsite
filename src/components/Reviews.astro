@@ -1,28 +1,30 @@
 ---
-const reviews = [
-  { name: 'Charles Bondurant', when: '3 days ago',  quote: "Yeremie does a great job on my son's haircut. He takes his time — doesn't rush. I really appreciate him." },
-  { name: 'Ali',               when: '1 week ago',  quote: '<em>Best barber in the 614!</em>' },
-  { name: 'Michael Kruglov',   when: '1 week ago',  quote: 'Yeremie is <em>fantastic</em>.' },
-  { name: 'Parker Campbell',   when: '2 weeks ago', quote: 'Fantastic job and great to talk to. <em>Definitely returning!</em>' },
-  { name: 'Ameer',             when: '2 weeks ago', quote: 'Yeremie is cracked. <em>Pure art.</em>' },
-  { name: 'Ali Mosalem',       when: '1 month ago', quote: 'Chill, <em>listens</em>, gets it right every time. Clean fades, always leave looking right.' },
-];
+import { homepageReviews, GOOGLE } from '../data/reviews';
+
+// Escape text, then wrap the highlight phrase in <em> (brighter text in the card)
+const esc = (t: string) => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const withHighlight = (text: string, hl?: string) =>
+  hl && text.includes(hl) ? esc(text).replace(esc(hl), `<em>${esc(hl)}</em>`) : esc(text);
 ---
 
-<section class="reviews" id="reviews">
+<section class="section reviews" id="reviews">
   <div class="wrap">
-    <div class="rev-header">
+    <div class="sec-top">
       <div>
-        <span class="sec-label sr">03 — Reviews</span>
-        <h2 class="sec-head sr sr-d1">What People Say.</h2>
+        <span class="sec-label sr">Word on the street</span>
+        <h2 class="sec-head sr sr-d1">What people<br/><span class="red">say.</span></h2>
       </div>
+      <a href="/reviews" class="rev-score sr sr-d2">
+        <span class="rs-num" data-google="rating">{GOOGLE.rating.toFixed(1)}</span>
+        <span><span class="rs-stars">★★★★★</span><span class="rs-l"><span data-google="count">{GOOGLE.count}</span> Google reviews →</span></span>
+      </a>
     </div>
 
-    <div class="rev-grid">
-      {reviews.map((r, i) => (
-        <article class={`rev-c sr sr-d${(i % 3) + 1}`}>
+    <div class="rev-grid" id="homeRevGrid">
+      {homepageReviews.map((r, i) => (
+        <article class={`rev-c sr sr-d${(i % 3) + 1}`} data-name={r.name}>
           <div class="rev-stars">★★★★★</div>
-          <p class="rev-q" set:html={`"${r.quote}"`}></p>
+          <p class="rev-q" set:html={`"${withHighlight(r.short ?? r.quote, r.highlight)}"`}></p>
           <div class="rev-hr"></div>
           <div>
             <div class="rev-name">{r.name}</div>
@@ -33,24 +35,66 @@ const reviews = [
     </div>
 
     <div class="rev-footer sr">
-      <a href="/reviews" class="btn btn-line">All Reviews →</a>
-      <a href="https://g.page/r/CTtTL2q0wl9bEAI/review" target="_blank" rel="noopener" class="btn btn-red">Leave a Review →</a>
+      <a href="/reviews" class="btn btn-line">All reviews <span class="arr">→</span></a>
+      <a href={GOOGLE.reviewUrl} target="_blank" rel="noopener" class="btn btn-red">Leave a review <span class="arr">→</span></a>
+      <a href={GOOGLE.profileUrl} target="_blank" rel="noopener" class="rev-attr" data-google="attribution" hidden>
+        Latest reviews from Google ↗
+      </a>
     </div>
   </div>
 </section>
 
-<style>
-  .reviews { padding: 6rem 0; background: #0f0e0c; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .rev-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem; }
-  .rev-grid { display: grid; gap: 1px; background: var(--border); }
-  @media(min-width: 600px) { .rev-grid { grid-template-columns: repeat(3,1fr); } }
-  .rev-c { padding: 1.5rem 1.25rem; background: #0f0e0c; display: flex; flex-direction: column; gap: .85rem; transition: background .2s; }
-  .rev-c:hover { background: #151310; }
-  .rev-stars { letter-spacing: .1em; font-size: .8rem; color: var(--red); }
-  .rev-q { font-size: .88rem; color: var(--dim); line-height: 1.7; font-style: italic; flex: 1; }
-  .rev-q :global(em) { color: var(--text); font-style: normal; }
-  .rev-hr { height: 1px; background: var(--border); }
-  .rev-name { font-family: var(--fm); font-size: .63rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text); }
-  .rev-when { font-family: var(--fm); font-size: .58rem; letter-spacing: .1em; color: var(--dim); margin-top: .2rem; }
+<style is:global>
+  .rev-score { display: flex; align-items: center; gap: .9rem; padding: .8rem 1.2rem .8rem .9rem; border-radius: 999px; background: var(--bg2); border: 1px solid var(--border); transition: border-color .2s; }
+  .rev-score:hover { border-color: var(--border-hi); }
+  .rs-num { font-family: var(--fd); font-size: 2.4rem; line-height: 1; padding: .2rem .7rem; border-radius: 999px; background: var(--red); color: #fff; }
+  .rs-stars { display: block; color: #fbbf24; font-size: .85rem; letter-spacing: .08em; }
+  .rs-l { display: block; font-size: .8rem; color: var(--dim); }
+  .rev-grid { display: grid; gap: .85rem; }
+  @media(min-width: 640px) { .rev-grid { grid-template-columns: repeat(2,1fr); } }
+  @media(min-width: 980px) { .rev-grid { grid-template-columns: repeat(3,1fr); } }
+  .rev-c { padding: 1.5rem; border-radius: var(--r-lg); background: var(--bg2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 1rem; transition: border-color .25s, transform .3s var(--ease), background .25s; }
+  .rev-c:hover { border-color: var(--border-hi); background: var(--bg3); transform: translateY(-3px); }
+  .rev-stars { letter-spacing: .08em; font-size: .85rem; color: #fbbf24; }
+  .rev-q { font-size: .98rem; color: var(--dim); line-height: 1.65; flex: 1; }
+  .rev-q em { color: var(--text); font-style: normal; font-weight: 500; }
+  .rev-hr { display: none; }
+  .rev-c > div:last-child { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .rev-name { font-weight: 500; font-size: .88rem; color: var(--text); display: block; }
+  .rev-name a, a.rev-name { color: inherit; }
+  .rev-when { font-size: .76rem; color: var(--faint); }
+  .rev-attr { font-size: .8rem; color: var(--dim); transition: color .15s; }
+  .rev-attr:hover { color: var(--text); }
   .rev-footer { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 2rem; }
 </style>
+<script>
+  // Swap in the newest Google reviews (if any), keeping 6 cards total.
+  import { loadGoogleReviews, applyTotals, el, starsEl, nameEl, truncate, keyOf } from '../scripts/google-reviews';
+
+  loadGoogleReviews().then((d) => {
+    if (!d) return;
+    applyTotals(d);
+    const grid = document.getElementById('homeRevGrid');
+    if (!grid || !d.reviews.length) return;
+
+    const fresh = d.reviews.slice(0, 6).map((r, i) => {
+      const card = el('article', `rev-c sr on sr-d${(i % 3) + 1}`);
+      card.dataset.name = r.name;
+      card.append(
+        starsEl('rev-stars', r.rating),
+        el('p', 'rev-q', `"${truncate(r.text, 200)}"`),
+        el('div', 'rev-hr'),
+      );
+      const foot = el('div');
+      foot.append(nameEl('rev-name', r), el('div', 'rev-when', `${r.when} · Google`));
+      card.append(foot);
+      return card;
+    });
+
+    // Keep hand-picked cards that aren't duplicates, to fill back up to 6
+    const seen = new Set(d.reviews.map((r) => keyOf(r.name)));
+    const kept = [...grid.querySelectorAll<HTMLElement>('.rev-c')]
+      .filter((c) => !seen.has(keyOf(c.dataset.name ?? '')));
+    grid.replaceChildren(...fresh, ...kept.slice(0, Math.max(0, 6 - fresh.length)));
+  });
+</script>

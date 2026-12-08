@@ -9,33 +9,37 @@ const { page = 'home' } = Astro.props;
       <div class="logo-main">YOUVNGPRCUTS<em>.</em></div>
       <div class="logo-sub">Yeremie Mijon · Dublin, OH</div>
     </a>
-    <nav class="nav-links">
-      <a href="/#about">About</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/#services">Services</a>
       <a href="/#gallery">Work</a>
+      <a href="/#about">About</a>
       <a href="/#reviews">Reviews</a>
       <a href="/#location">Location</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a href="https://youvngprcuts.setmore.com/yeremie" target="_blank" rel="noopener" class="btn btn-red nav-cta">Book →</a>
-    <button class="nav-ham" id="navHam" aria-label="Toggle menu">Menu</button>
+    <a href="https://youvngprcuts.setmore.com/yeremie" target="_blank" rel="noopener" class="btn btn-red btn-sm nav-cta">Book now <span class="arr">→</span></a>
+    <button class="nav-ham" id="navHam" type="button" aria-expanded="false" aria-controls="navDrawer">Menu</button>
   </div>
-  <div class="nav-drawer" id="navDrawer">
-    <a href="/#about">About</a>
+  <nav class="nav-drawer" id="navDrawer" aria-label="Mobile">
+    <a href="/#services">Services</a>
     <a href="/#gallery">Work</a>
+    <a href="/#about">About</a>
     <a href="/#reviews">Reviews</a>
     <a href="/#location">Location</a>
     <a href="/#contact">Contact</a>
     <a href="https://youvngprcuts.setmore.com/yeremie" target="_blank" rel="noopener">Book Appointment →</a>
-  </div>
+  </nav>
 </header>
 
 <script>
   const ham = document.getElementById('navHam');
   const drw = document.getElementById('navDrawer');
-  ham?.addEventListener('click', () => {
-    drw!.style.display = drw!.style.display === 'flex' ? 'none' : 'flex';
-  });
-  drw?.querySelectorAll('a').forEach(a =>
-    a.addEventListener('click', () => { drw!.style.display = 'none'; })
-  );
+  const setOpen = (open: boolean) => {
+    drw?.classList.toggle('open', open);
+    ham?.setAttribute('aria-expanded', String(open));
+    ham && (ham.textContent = open ? 'Close' : 'Menu');
+  };
+  ham?.addEventListener('click', () => setOpen(!drw?.classList.contains('open')));
+  drw?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 </script>
